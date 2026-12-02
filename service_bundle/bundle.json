@@ -1,0 +1,90 @@
+{
+  "task": "service_routed_v1",
+  "version": "routed-v1-9eb3d8c05694",
+  "selected_model": "conditional_router",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "config": {
+    "architectures": [
+      "lstm",
+      "transformer"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "hidden_size": 64,
+    "embedding_size": 8,
+    "d_model": 48,
+    "nhead": 4,
+    "feedforward_size": 192,
+    "batch_size": 512,
+    "max_epochs": 30,
+    "patience": 5,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "threads": 4,
+    "min_support_samples": 5,
+    "min_support_dates": 2,
+    "threshold_percent": 34.0,
+    "criterion": "first predicted segment at most 34; among qualifying cars minimize journey mean; if none warn and minimize journey mean over all cars",
+    "epoch_selection": "minimum masked all-derived validation MAE, same as original full-scope M8",
+    "model_selection": "minimum validation hybrid-policy mean Regret macro-averaged over original all-time corridor, morning city corridor weekdays 07-09, evening reverse corridor weekdays 17-20; fixed8 is a choice-only benchmark",
+    "bootstrap_seed": 42,
+    "bootstrap_replicates": 2000,
+    "scope": "all observed train-derived origins, both directions, all available hours; public support requires train horizon-specific coverage",
+    "test_status": "previously explored July period, not a new independent holdout"
+  },
+  "files": {
+    "router.json": "9eb3d8c05694ce7f15ee50343aaee630d2942f30169ad06a4c188d76d7c4bc13",
+    "statistics.json": "9a41fb969b72702b9d5f65343e4277fb91bfe8bf31b4178788bd01111d952822",
+    "runs/lstm_s42/best.pt": "5a92a506d4a1002cffab6e6e666a343a66b76238516dd5bcb4979e8417535f9b",
+    "runs/lstm_s43/best.pt": "ad93c599231b0bc3eae82c38a9b39d0852fbfdcb4696cf20e2d4282e0a4007a4",
+    "runs/lstm_s44/best.pt": "9e6b9591c4197f8236b6686b50137db345f6a06ed63ee8792ab46f64e29a96fc",
+    "runs/transformer_s42/best.pt": "34da652d059cbd92939141b74d32cd7ff7a224c57688c5515916d81b5bd36a10",
+    "runs/transformer_s43/best.pt": "1387be9d04754da5cf24e7dcfe2dba60f64d4a2eb24fc51e10c8635ec701077c",
+    "runs/transformer_s44/best.pt": "ce1d3291d04b7fe9702abb5854dbbac1de764cd0f8a2773f9e920ca903e72328"
+  },
+  "data_period": "2026-06-01 ~ 2026-07-31",
+  "test_all": {
+    "requests": 181841,
+    "mean_regret": 6.027892424806342,
+    "top1": 0.25900649468491704,
+    "first_success": 0.7505018120225911,
+    "whole_journey_success": 0.695668193641698,
+    "actual_any_first_fraction": 0.8453429094648621,
+    "missed_feasible_first_fraction": 0.094841097442271,
+    "fallback_regret_when_actual_none": 10.69778183491976,
+    "actual_exposure": 25.832904357376837,
+    "car8_fraction": 0.4583234804032094,
+    "car_counts": {
+      "1": 49098,
+      "2": 24462,
+      "3": 177,
+      "4": 5423,
+      "5": 3078,
+      "7": 1148,
+      "8": 83342,
+      "9": 13,
+      "10": 15100
+    },
+    "predicted_available_fraction": 0.7836516517177095,
+    "availability_accuracy": 0.8886609730478825,
+    "comfort_claim_precision": 0.8955929824561404,
+    "none_notice_precision": 0.6001118426069495,
+    "none_notice_recall": 0.8394908082352522,
+    "fallback_regret_when_predicted_none": 10.124798423329299
+  },
+  "test_macro": {
+    "mean_regret": 11.49166179114399,
+    "first_success": 0.3293626635434867,
+    "top1": 0.27422765040500446
+  },
+  "deploy_approved_by_comparison": true,
+  "selection_rule": "First supported hierarchy cell, then minimum validation request-weighted Regret; candidate order breaks exact ties. No test-based cell or hyperparameter selection."
+}

@@ -1,0 +1,244 @@
+{
+  "task": "first34_family_v1",
+  "selected_family": "lstm",
+  "adopt": true,
+  "version": "prob-family-c4db6a284861",
+  "files": {
+    "selection.json": "c4db6a28486108c3893735601b73037c7ca869ea214af91453b5ef52408d7428",
+    "lstm/seed42/best.pt": "dcebc7e21597139f751e8567a81ad1bf90c4c7d6c884021e00ae191c5f30a1f4",
+    "lstm/seed43/best.pt": "34f2e0afcab9e90cd41aec748be4ef341241ccb5157593a04ab09ba857c98e17",
+    "lstm/seed44/best.pt": "b94da38874bed0024c09b5cae962a32321a950b2637422002c07ec3e4e9e3531"
+  },
+  "config": {
+    "families": [
+      "mlp",
+      "lstm",
+      "transformer"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "embedding_size": 8,
+    "hidden_size": 128,
+    "lstm_hidden": 40,
+    "transformer_dimension": 24,
+    "transformer_heads": 4,
+    "transformer_feedforward": 96,
+    "batch_size": 512,
+    "max_epochs": 30,
+    "patience": 5,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "threads": 4,
+    "inner_fit_end": "2026-07-05",
+    "inner_stop_start": "2026-07-06",
+    "calibration_end": "2026-07-16",
+    "audit_start": "2026-07-17",
+    "threshold_percent": 34,
+    "probability_threshold": 0.5,
+    "calibrators": [
+      "identity",
+      "temperature",
+      "per_car_platt"
+    ],
+    "calibration_regularization": 0.001,
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 42,
+    "mlp_baseline": "Reuse immutable original3 full-train refit checkpoints; verify original common training settings and protocol hashes. No new tuning for MLP.",
+    "family_selection": "Maximum calibrated audit request first34 success, then minimum Regret, then audit unique-origin Brier, then family order. Freeze before loading test.",
+    "deployment_gate": "Only selected family may replace MLP. Require test first34 improvement paired-date95% lower bound>0 versus MLP and test mean Regret no higher. Otherwise keep MLP. No test family selection.",
+    "input_note": "Exactly same numeric10 plus origin8/next8 embeddings. Sequence length1 for every family; temporal modeling superiority is not tested.",
+    "test_status": "Previously explored July test; audit used for calibrator and family choice. Not an independent prospective confirmation."
+  },
+  "calibrator": {
+    "method": "identity"
+  },
+  "statistics_sha256": "9a41fb969b72702b9d5f65343e4277fb91bfe8bf31b4178788bd01111d952822",
+  "old_router_sha256": "9eb3d8c05694ce7f15ee50343aaee630d2942f30169ad06a4c188d76d7c4bc13",
+  "deployment": {
+    "adopt": true,
+    "test_all": {
+      "fixed8": {
+        "requests": 181841,
+        "mean_regret": 7.522191491062294,
+        "top1": 0.14476933144890317,
+        "first_success": 0.7340313790619277,
+        "whole_journey_success": 0.678576338669497,
+        "actual_any_first_fraction": 0.8453429094648621,
+        "missed_feasible_first_fraction": 0.11131153040293443,
+        "fallback_regret_when_actual_none": 13.646403814437777,
+        "actual_exposure": 27.32720342363279,
+        "car8_fraction": 1.0,
+        "car_counts": {
+          "8": 181841
+        }
+      },
+      "lstm": {
+        "requests": 181841,
+        "mean_regret": 6.150383472209869,
+        "top1": 0.2671839684119643,
+        "first_success": 0.7485660549601025,
+        "whole_journey_success": 0.6961081384286272,
+        "actual_any_first_fraction": 0.8453429094648621,
+        "missed_feasible_first_fraction": 0.09677685450475965,
+        "fallback_regret_when_actual_none": 11.150657916759611,
+        "actual_exposure": 25.955395404780365,
+        "car8_fraction": 0.41189830676250133,
+        "car_counts": {
+          "1": 55469,
+          "2": 23202,
+          "3": 2014,
+          "4": 7364,
+          "5": 2279,
+          "7": 500,
+          "8": 74900,
+          "10": 16113
+        }
+      },
+      "regret_router": {
+        "requests": 181841,
+        "mean_regret": 6.027892424806342,
+        "top1": 0.25900649468491704,
+        "first_success": 0.7505018120225911,
+        "whole_journey_success": 0.695668193641698,
+        "actual_any_first_fraction": 0.8453429094648621,
+        "missed_feasible_first_fraction": 0.094841097442271,
+        "fallback_regret_when_actual_none": 10.69778183491976,
+        "actual_exposure": 25.832904357376837,
+        "car8_fraction": 0.4583234804032094,
+        "car_counts": {
+          "1": 49098,
+          "2": 24462,
+          "3": 177,
+          "4": 5423,
+          "5": 3078,
+          "7": 1148,
+          "8": 83342,
+          "9": 13,
+          "10": 15100
+        }
+      },
+      "probability_raw": {
+        "requests": 181841,
+        "mean_regret": 6.222559696382223,
+        "top1": 0.23301125708723555,
+        "first_success": 0.7569580017707778,
+        "whole_journey_success": 0.7009585297045221,
+        "actual_any_first_fraction": 0.8453429094648621,
+        "missed_feasible_first_fraction": 0.08838490769408439,
+        "fallback_regret_when_actual_none": 10.727462665470034,
+        "actual_exposure": 26.02757162895272,
+        "car8_fraction": 0.4764492056246941,
+        "car_counts": {
+          "1": 34449,
+          "2": 29714,
+          "3": 109,
+          "4": 1231,
+          "5": 13926,
+          "7": 356,
+          "8": 86638,
+          "10": 15418
+        }
+      },
+      "probability_calibrated": {
+        "requests": 181841,
+        "mean_regret": 6.222559696382223,
+        "top1": 0.23301125708723555,
+        "first_success": 0.7569580017707778,
+        "whole_journey_success": 0.7009585297045221,
+        "actual_any_first_fraction": 0.8453429094648621,
+        "missed_feasible_first_fraction": 0.08838490769408439,
+        "fallback_regret_when_actual_none": 10.727462665470034,
+        "actual_exposure": 26.02757162895272,
+        "car8_fraction": 0.4764492056246941,
+        "car_counts": {
+          "1": 34449,
+          "2": 29714,
+          "3": 109,
+          "4": 1231,
+          "5": 13926,
+          "7": 356,
+          "8": 86638,
+          "10": 15418
+        }
+      },
+      "probability_always_max": {
+        "requests": 181841,
+        "mean_regret": 6.544445306537632,
+        "top1": 0.2343035948988402,
+        "first_success": 0.7575574265429689,
+        "whole_journey_success": 0.6999906511732777,
+        "actual_any_first_fraction": 0.8453429094648621,
+        "missed_feasible_first_fraction": 0.0877854829218933,
+        "fallback_regret_when_actual_none": 12.535167227573888,
+        "actual_exposure": 26.349457239108126,
+        "car8_fraction": 0.43422550469916027,
+        "car_counts": {
+          "1": 41648,
+          "2": 31119,
+          "4": 2197,
+          "5": 12959,
+          "7": 110,
+          "8": 78960,
+          "10": 14848
+        }
+      },
+      "probability_selected": {
+        "requests": 181841,
+        "mean_regret": 6.222559696382223,
+        "top1": 0.23301125708723555,
+        "first_success": 0.7569580017707778,
+        "whole_journey_success": 0.7009585297045221,
+        "actual_any_first_fraction": 0.8453429094648621,
+        "missed_feasible_first_fraction": 0.08838490769408439,
+        "fallback_regret_when_actual_none": 10.727462665470034,
+        "actual_exposure": 26.02757162895272,
+        "car8_fraction": 0.4764492056246941,
+        "car_counts": {
+          "1": 34449,
+          "2": 29714,
+          "3": 109,
+          "4": 1231,
+          "5": 13926,
+          "7": 356,
+          "8": 86638,
+          "10": 15418
+        }
+      }
+    },
+    "test_macro": {
+      "fixed8": {
+        "first_success": 0.31751220101282324,
+        "mean_regret": 14.36169954093262,
+        "top1": 0.13379065224510972
+      },
+      "lstm": {
+        "first_success": 0.3320017178987403,
+        "mean_regret": 12.568795873986721,
+        "top1": 0.25538420898329867
+      },
+      "regret_router": {
+        "first_success": 0.3293626635434867,
+        "mean_regret": 11.49166179114399,
+        "top1": 0.27422765040500446
+      },
+      "probability_raw": {
+        "first_success": 0.32969753168915433,
+        "mean_regret": 11.500937486667363,
+        "top1": 0.27160451659727464
+      },
+      "probability_calibrated": {
+        "first_success": 0.32969753168915433,
+        "mean_regret": 11.500937486667363,
+        "top1": 0.27160451659727464
+      },
+      "probability_always_max": {
+        "first_success": 0.33211334061396286,
+        "mean_regret": 14.410190334040399,
+        "top1": 0.26728230226062755
+      }
+    }
+  }
+}

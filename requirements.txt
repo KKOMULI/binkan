@@ -1,0 +1,9 @@
+# Runtime deployment dependencies (Streamlit Community Cloud reads this file).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.10.0+cpu
+numpy==2.5.4
+streamlit==1.67.0
+pandas==2.3.3
+pyarrow==23.0.1
+altair==6.3.0
+tzdata==2026.6

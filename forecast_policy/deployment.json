@@ -1,0 +1,222 @@
+{
+  "version": "first34_lstm_or_transformer_mean_v2",
+  "adopt": true,
+  "selection_type": "explicit_user_choice_after_validation_and_test_review",
+  "probability_model": "lstm",
+  "trajectory_model": "transformer",
+  "trajectory_scope": "all_optimal_logic_branches",
+  "first34_threshold_percent": 34,
+  "probability_threshold": 0.5,
+  "recommendation_policy": "max_first34_probability_else_transformer_mean",
+  "ties": "Transformer mean, peak, car number",
+  "conditional_router_used": false,
+  "reason": "Explicit user simplification: max LSTM first34 probability when max>=50%; otherwise Transformer journey mean minimum. No policy tuning against test outcomes.",
+  "automatic_accuracy_gate_passed": false,
+  "validation": {
+    "lstm": {
+      "cells": 4386110,
+      "mae": 8.956836020360548,
+      "rmse": 13.2653545511074
+    },
+    "transformer": {
+      "cells": 4386110,
+      "mae": 8.939873829191178,
+      "rmse": 13.230551501877853
+    },
+    "historical_average": {
+      "cells": 4386110,
+      "mae": 9.619334897873454,
+      "rmse": 14.0159328122584
+    }
+  },
+  "test": {
+    "lstm": {
+      "cells": 5291860,
+      "mae": 8.331555258538838,
+      "rmse": 12.00434664980105
+    },
+    "transformer": {
+      "cells": 5291860,
+      "mae": 8.340430612419796,
+      "rmse": 12.058076317365586
+    },
+    "historical_average": {
+      "cells": 5291860,
+      "mae": 8.899217743834932,
+      "rmse": 12.658282110630934
+    }
+  },
+  "test_difference_vs_lstm": {
+    "mae": 0.008875353880958059,
+    "rmse": 0.05372966756453579
+  },
+  "paired_test_intervals_vs_lstm": {
+    "mae_difference_95ci": [
+      -0.011538978549540512,
+      0.03001778820496893
+    ],
+    "rmse_difference_95ci": [
+      0.007818761497919758,
+      0.10315829520184468
+    ]
+  },
+  "deployed_display_test": {
+    "all_cars": {
+      "cells": 5291860,
+      "mae": 8.340430612419796,
+      "rmse": 12.058076317365586
+    },
+    "recommended_car": {
+      "cells": 529186,
+      "mae": 7.740451172257612,
+      "rmse": 11.229267049502543
+    }
+  },
+  "recommendation_test": {
+    "simplified": {
+      "requests": 181841,
+      "mean_regret": 6.337494835130562,
+      "top1": 0.23480953140380884,
+      "first_success": 0.7567985217855159,
+      "whole_journey_success": 0.7010190221127248,
+      "actual_any_first_fraction": 0.8453429094648621,
+      "missed_feasible_first_fraction": 0.08854438767934625,
+      "fallback_regret_when_actual_none": 11.406114332388011,
+      "actual_exposure": 26.142506767701054,
+      "car8_fraction": 0.45245021749770403,
+      "car_counts": {
+        "1": 38375,
+        "2": 29257,
+        "3": 1747,
+        "4": 978,
+        "5": 14173,
+        "7": 401,
+        "8": 82274,
+        "10": 14636
+      }
+    },
+    "previous_conditional": {
+      "requests": 181841,
+      "mean_regret": 6.222559696382223,
+      "top1": 0.23301125708723555,
+      "first_success": 0.7569580017707778,
+      "whole_journey_success": 0.7009585297045221,
+      "actual_any_first_fraction": 0.8453429094648621,
+      "missed_feasible_first_fraction": 0.08838490769408439,
+      "fallback_regret_when_actual_none": 10.727462665470034,
+      "actual_exposure": 26.02757162895272,
+      "car8_fraction": 0.4764492056246941,
+      "car_counts": {
+        "1": 34449,
+        "2": 29714,
+        "3": 109,
+        "4": 1231,
+        "5": 13926,
+        "7": 356,
+        "8": 86638,
+        "10": 15418
+      }
+    },
+    "transformer_mean": {
+      "requests": 181841,
+      "mean_regret": 6.251480617105037,
+      "top1": 0.26309248189352236,
+      "first_success": 0.7467402840943461,
+      "whole_journey_success": 0.6938094269169219,
+      "actual_any_first_fraction": 0.8453429094648621,
+      "missed_feasible_first_fraction": 0.098602625370516,
+      "fallback_regret_when_actual_none": 11.410044457933092,
+      "actual_exposure": 26.05649254967553,
+      "car8_fraction": 0.4149174278628032,
+      "car_counts": {
+        "1": 53164,
+        "2": 21005,
+        "3": 1747,
+        "4": 5688,
+        "5": 3585,
+        "7": 1983,
+        "8": 75449,
+        "10": 19220
+      }
+    }
+  },
+  "recommendation_validation": {
+    "simplified": {
+      "requests": 150721,
+      "mean_regret": 6.299631596585311,
+      "top1": 0.23947558734350224,
+      "first_success": 0.7749815884979532,
+      "whole_journey_success": 0.7214920283172219,
+      "actual_any_first_fraction": 0.8636619979962978,
+      "missed_feasible_first_fraction": 0.08868040949834462,
+      "fallback_regret_when_actual_none": 11.735020186106922,
+      "actual_exposure": 24.860543513454836,
+      "car8_fraction": 0.4488956416159659,
+      "car_counts": {
+        "1": 31473,
+        "2": 24910,
+        "3": 1416,
+        "4": 844,
+        "5": 11612,
+        "7": 351,
+        "8": 67658,
+        "10": 12457
+      }
+    },
+    "previous_conditional": {
+      "requests": 150721,
+      "mean_regret": 6.04292592471326,
+      "top1": 0.24145275044618866,
+      "first_success": 0.7776554030294385,
+      "whole_journey_success": 0.7236284260322052,
+      "actual_any_first_fraction": 0.8636619979962978,
+      "missed_feasible_first_fraction": 0.08600659496685929,
+      "fallback_regret_when_actual_none": 10.345662030908766,
+      "actual_exposure": 24.603837841582784,
+      "car8_fraction": 0.4726083292971782,
+      "car_counts": {
+        "1": 28229,
+        "2": 25261,
+        "3": 91,
+        "4": 1000,
+        "5": 11481,
+        "7": 287,
+        "8": 71232,
+        "10": 13140
+      }
+    },
+    "transformer_mean": {
+      "requests": 150721,
+      "mean_regret": 6.1414176422743365,
+      "top1": 0.272364169558323,
+      "first_success": 0.768585664904028,
+      "whole_journey_success": 0.7174647195812129,
+      "actual_any_first_fraction": 0.8636619979962978,
+      "missed_feasible_first_fraction": 0.09507633309226983,
+      "fallback_regret_when_actual_none": 11.75113426573191,
+      "actual_exposure": 24.702329559143866,
+      "car8_fraction": 0.41192667246103726,
+      "car_counts": {
+        "1": 43441,
+        "2": 18212,
+        "3": 1416,
+        "4": 4856,
+        "5": 2840,
+        "7": 1713,
+        "8": 62086,
+        "10": 16157
+      }
+    }
+  },
+  "recommendation_evaluation_sha256": "02ed8f974d460fdf59d6da02b9f608654ac64ad94b1a3457bc8663272c660b20",
+  "probability_bundle_sha256": "e8a9f579a456e5d901ece09cc6350e397b7e160f9e677030dc5914dd15c1384d",
+  "base_bundle_sha256": "c30ae8fecb18a1d78ea6df188e8390ac439d297a0cc3d22f32464cc4dcba24ef",
+  "evaluation_sha256": "7ef2e34da0d7670a39a14453e23cee771aa90053a52cebd109475ccab022cc55",
+  "runtime_adapter_sha256": "755bdb6d0b183a6e281d70dc059a5fcdbf52ba2177176ab123f9f97fd30ea448",
+  "limitations": [
+    "previously explored July test; not independent prospective confirmation",
+    "validation also used for checkpoint early stopping",
+    "overlapping journeys; date bootstrap only ten dates",
+    "right-end crowding proxy; no live or seat labels"
+  ]
+}
