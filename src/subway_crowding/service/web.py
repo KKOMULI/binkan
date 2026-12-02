@@ -11,9 +11,9 @@ from subway_crowding.service.demo_comparison import BEST_LABEL,MEAN_OPTIONS,MODE
 
 
 EXAMPLES=(
-    ('example_quiet','초반 여유 살펴보기','숙대입구','총신대입구',14),
-    ('example_morning','출근길 대안 살펴보기','한성대입구','혜화',8),
-    ('example_evening','퇴근길 대안 살펴보기','동대문','혜화',18),
+    ('example_early','초반 여유 우선','서울역','동대문',9),
+    ('example_compare','네 모델 비교','동대문','성신여대입구',8),
+    ('example_fallback','혼잡 시 대안 전환','한성대입구','혜화',9),
 )
 PROBABILITY_LABEL=BEST_LABEL
 RESULT_KEYS=('result','probability_result','result_forecast','completed_request','inspected_car')
